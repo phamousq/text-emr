@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>EMR — text notes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-panel">
+    <header class="topbar">
+      <div class="topbar-left">
+        <input id="date-input" class="date-input" type="date" />
+        <span class="ephemeral-note">No data persists. Export before closing the tab.</span>
+      </div>
+      <div class="topbar-right">
+        <button id="help-btn" class="btn icon-btn" title="How to use this app" aria-label="How to use this app" aria-expanded="false">?</button>
+        <button id="fold-all-btn" class="btn" title="Fold all parents">Fold all</button>
+        <button id="expand-all-btn" class="btn" title="Expand all parents">Expand all</button>
+        <button id="import-btn" class="btn">Import</button>
+        <input id="import-file" type="file" accept=".json,.md,.markdown,.txt" hidden />
+        <button id="export-md-btn" class="btn">Export Markdown</button>
+        <button id="export-json-btn" class="btn">Export JSON</button>
+      </div>
+    </header>
+
+    <nav class="tabbar" id="tabbar"></nav>
+
+    <main id="editor" class="editor"></main>
+
+    <footer class="statusbar">
+      <span id="line-count">0 lines</span>
+      <span id="last-saved"></span>
+    </footer>
+  </div>
+
+  <template id="line-template">
+    <div class="line" data-line-id="">
+      <button class="line-fold" aria-label="Fold / unfold children" tabindex="-1"></button>
+      <div class="line-content" contenteditable="true" spellcheck="true"></div>
+      <div class="line-meta">
+        <span class="line-flags"></span>
+        <button class="line-toggle" aria-label="Toggle done" tabindex="-1"></button>
+      </div>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
